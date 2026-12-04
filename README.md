@@ -1,6 +1,6 @@
 # 🐾 Tamagotchi en Java
 
-**Autor/a:** [Tu nombre y apellidos]
+**Autor/a:** [Paula]
 **Módulo:** MP03 Programación — Actividad 1
 
 Mascota virtual por consola hecha en Java. Hay que alimentarla, jugar con ella, dejarla dormir y cuidarla para que no se muera. Todo funciona con texto y emojis.
