@@ -1,6 +1,6 @@
 # 🐾 Tamagotchi en Java
 
-**Autor/a:** [Paula]
+**Autor/a:** [Tu nombre y apellidos]
 **Módulo:** MP03 Programación — Actividad 1
 
 Mascota virtual por consola hecha en Java. Hay que alimentarla, jugar con ella, dejarla dormir y cuidarla para que no se muera. Todo funciona con texto y emojis.
@@ -18,9 +18,53 @@ Mascota virtual por consola hecha en Java. Hay que alimentarla, jugar con ella, 
    ```
 3. Escribe el número de la opción que quieras y pulsa **Enter**.
 
-> ⚠️ **Si los emojis o los acentos se ven raros** (`?`, cuadraditos o símbolos tipo `ƒÉ¥`), no es un error del programa: es que la terminal de Windows no está en UTF-8.
-> - En **CMD / VS Code**: escribe `chcp 65001` en la terminal antes de ejecutar.
-> - En **IntelliJ**: en *Run → Edit Configurations → Modify options → Add VM options*, añade `-Dstdout.encoding=UTF-8`.
+> ⚠️ **Si los emojis o los acentos se ven raros** (`?`, cuadraditos o símbolos tipo `ƒÉ¥`), no es un error del programa: es que la terminal de Windows no está en UTF-8. Mira el apartado [🛠️ Cómo ver bien los emojis](#️-cómo-ver-bien-los-emojis).
+
+---
+
+## 🛠️ Cómo ver bien los emojis
+
+Para que se vean bien hacen falta **dos cosas**: que Java envíe el texto en UTF-8 y que la terminal lo lea en UTF-8. Si solo se hace una de las dos, siguen saliendo mal.
+
+### En IntelliJ
+1. Ve a *Run → Edit Configurations...*
+2. Haz clic en *Modify options → Add VM options* y escribe:
+   ```
+   -Dstdout.encoding=UTF-8
+   ```
+3. Dale a **OK** y vuelve a ejecutar.
+4. Si los acentos se ven mal dentro del código, ve a *File → Settings → Editor → File Encodings* y ponlo todo en **UTF-8**.
+
+### En VS Code (Windows)
+
+**Opción rápida (cada vez que abras una terminal):**
+Con el programa **parado** (que la última línea de la terminal sea la ruta de la carpeta, por ejemplo `C:\...\Tamagotchi>`), escribe:
+```
+chcp 65001
+```
+y después dale a **Run**.
+
+> ❗ No lo escribas mientras el programa está esperando una respuesta: lo leería como si fuera tu elección en el menú y daría error (`InputMismatchException`).
+
+**Opción permanente (solo una vez por ordenador):**
+
+1. Pulsa **Ctrl + Shift + P** → *Preferences: Open User Settings (JSON)* y añade dentro de las llaves `{ }` (con una coma al final de la línea anterior si hay más):
+   ```json
+   "java.debug.settings.vmArgs": "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstdin.encoding=UTF-8",
+   "terminal.integrated.defaultProfile.windows": "Command Prompt"
+   ```
+   Guarda con **Ctrl + S**.
+2. Abre una terminal nueva en VS Code (con el **+**) y pega este comando, que hace que `cmd` arranque siempre en UTF-8:
+   ```
+   reg add "HKCU\Software\Microsoft\Command Processor" /v AutoRun /t REG_SZ /d "@chcp 65001>nul" /f
+   ```
+   Debería decir *"La operación se completó correctamente"*.
+3. Cierra **todas** las terminales con la papelera 🗑️ y vuelve a darle a **Run**.
+
+Para deshacer el paso 2:
+```
+reg delete "HKCU\Software\Microsoft\Command Processor" /v AutoRun /f
+```
 
 ---
 
